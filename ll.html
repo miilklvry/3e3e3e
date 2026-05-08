@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Jaz 💜</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:'Trebuchet MS', sans-serif;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    color:#eae0ff;
+
+    background: linear-gradient(-45deg, #120a24, #2a1455, #1a0f3d, #0b0b1a);
+    background-size: 400% 400%;
+    animation: bgFlow 12s ease infinite;
+}
+
+@keyframes bgFlow{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.6));
+    z-index:1;
+    pointer-events:none;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:0;
+}
+
+.container{
+    width:90%;
+    max-width:850px;
+    margin:60px auto;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter: blur(22px);
+    border-radius:30px;
+    padding:40px;
+    box-shadow:0 0 60px rgba(123,220,255,0.15);
+    border:1px solid rgba(140,180,255,0.25);
+    position:relative;
+    z-index:2;
+    animation: floatCard 6s ease-in-out infinite;
+}
+
+@keyframes floatCard{
+    0%,100%{transform:translateY(0px)}
+    50%{transform:translateY(-10px)}
+}
+
+h1{
+    text-align:center;
+    font-size:52px;
+    color:#d9c8ff;
+    text-shadow:0 0 25px #7bdcff;
+}
+
+button{
+    display:block;
+    margin:35px auto;
+    padding:14px 32px;
+    border:none;
+    border-radius:50px;
+
+    background: linear-gradient(90deg,#7bdcff,#b084f5);
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+
+    transition:0.25s ease;
+    box-shadow:0 0 25px rgba(123,220,255,0.35);
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 45px rgba(123,220,255,0.7);
+}
+
+button:active{
+    transform:scale(0.98);
+}
+
+/* LETTER (UNCHANGED CONTENT SAFE) */
+.letter{
+    max-height:0;
+    opacity:0;
+    transform: translateY(25px);
+    transition: all 1.3s ease;
+
+    background:rgba(255,255,255,0.06);
+    padding:0 25px;
+    border-radius:25px;
+    line-height:2;
+    border:1px solid rgba(130,180,255,0.25);
+    color:#f0e6ff;
+    box-shadow:0 0 30px rgba(123,220,255,0.1);
+}
+
+.letter.show{
+    max-height:6000px;
+    opacity:1;
+    transform: translateY(0);
+    padding:30px;
+    box-shadow:0 0 40px rgba(123,220,255,0.25);
+}
+
+.hint{
+    text-align:center;
+    font-size:13px;
+    opacity:0.75;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="water"></canvas>
+
+<div class="container">
+    <h1>Happy Birthday Jaz 💜</h1>
+    <div class="hint">click to open 💌</div>
+
+    <!-- OPEN BUTTON (STAYS TOP) -->
+    <button onclick="reveal()">Open Letter 💌</button>
+
+    <div class="letter" id="letter">
+
+<b>HAPPY BIRTHDAY TO THE GREATEST HIWI GIRL I KNOW!</b><br><br>
+
+To the girl who somehow made my life softer, louder, crazier, and way more alive at the same time hapi bday. genuinely from the bottom of my emotionally unstable heart po  😭💖<br><br>
+
+I don’t even know how to properly explain it, but meeting you felt like one of those moments in life na parang “ah so this is what I was missing all along.” Through our school takas (very legal activities ofc), random woke midnight sessions where we suddenly become philosophers at 2AM, Minecraft grind for the whole week like we had no responsibilities in life, and those Roblox nights where we said “last game” then suddenly it’s 12 already—YOU were there. And honestly heh?? You made everything feel less heavy and more fun even when life felt like shibal or tiring or just “blah.”<br><br>
+
+And like yk?? In this society it’s actually HARD to find someone as weird, chaotic, and mentally questionable as you 😭💀 (affectionate). Like how do I even explain it… one moment you’re singing randomly in a call like you’re in a concert with zero audience, next moment you’re acting like a patient who escaped from a mental institution BUT WITH CONFIDENCE 😭 and somehow I’m just there like “yeah this is my friend.” AND YES I WOULD STILL HANG OUT WITH YOU EVEN LIKE THAT. BUT DON’T WORRY I’LL PERSONALLY RETURN YOU TO THE ASYLUM IF THINGS GET TOO CRAZY 😌✨<br><br>
+
+And I still think about it often how It's crazy to think that we never thought of talking to each other even if we were classmates for 4 years until pag gr10 ra. The Universe or the one I refer to as the creater of our own manga has a really weird way of letting two souls meet or unlock its character in your life. It literally what they call when the timing is right Destiny will make it happen😭 so I hope we both get our afams in the future and meetup hehe.🥰<br><br>
+
+No matter how much time passes, I’ll always treasure our friendship. Thank you for being my safe place and my partner in chaos po hehe! 🫪<br><br>
+
+Sleepy boi❎<br>
+Athena ✅<br><br>
+
+MAYBE WELL GET AFAMS ONE DAY, BUT WHO KNOWSS?~~~<br><br>
+
+Once again, HAPPY BIRTHDAY JAZ!!! I’m genuinely so grateful for you. Stay crazy, stay loud, stay you. ILYY SO MUCHHHH😈😈🫪
+
+    </div>
+
+    <!-- THIS BUTTON MOVES WITH LETTER -->
+    <button onclick="showMessage()">Click Me 💙</button>
+
+</div>
+
+<script>
+
+function reveal(){
+    document.getElementById("letter").classList.toggle("show");
+}
+
+/* 💙 ADDED FUNCTION */
+function showMessage(){
+    alert("It's time to move on.");
+}
+
+/* 🌊 PARTICLES */
+const canvas = document.getElementById("water");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<80;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*2+0.8,
+        dx:(Math.random()-0.5)*0.6,
+        dy:(Math.random()-0.5)*0.6
+    });
+}
+
+let mouse = {x:0,y:0};
+
+document.addEventListener("mousemove", e=>{
+    mouse.x = e.x;
+    mouse.y = e.y;
+});
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    for(let p of particles){
+
+        let dx = p.x - mouse.x;
+        let dy = p.y - mouse.y;
+        let dist = Math.sqrt(dx*dx + dy*dy);
+
+        if(dist < 140){
+            p.x += dx * 0.02;
+            p.y += dy * 0.02;
+        }
+
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if(p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if(p.y < 0 || p.y > canvas.height) p.dy *= -1;
+
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(123,220,255,0.55)";
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = "#7bdcff";
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
